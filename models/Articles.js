@@ -18,9 +18,11 @@ const articleSchema = new mongoose.Schema({
     type: String,
     trim: true
   },
+  pdfUrl: String,
+  pdfPublicId: String,
   imagePublicId:{
     type:String
   } 
-}, { timestamps: true });
+}, { timestamps: true, optimisticConcurrency: true });
 
 module.exports = mongoose.model('Article', articleSchema);
